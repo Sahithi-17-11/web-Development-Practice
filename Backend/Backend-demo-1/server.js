@@ -3,10 +3,19 @@ const app = exp();
 
 import {userRoute} from "./routes/userRoute.js"
 import {productRoute} from "./routes/productRoute.js"
-
+import {MongoClient} from 'mongodb'
 app.use(exp.json());
-const port = 8080;
-app.listen(port,()=>console.log(`server listening on port ${port}`))
+
+const dbClient = new MongoClient('mongodb://localhost:27017')
+dbClient.connect().then(()=>{
+                        console.log("DB connected successfully")
+                        const port = 8080;
+                        app.listen(port,()=>console.log(`server listening on port ${port}`))
+                    })
+                    .catch((err)=>{
+                        console.log("Error occurred : ", err)
+                    })
+
 
 //if path starts with user-api
 app.use('/user-api',userRoute)
