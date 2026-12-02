@@ -15,8 +15,9 @@ dbClient.connect().then(()=>{
                     .catch((err)=>{
                         console.log("Error occurred : ", err)
                     })
-
-
+const dbObj = dbClient.db("bvritusers");
+const usersCollectionObj = dbObj.collection("users");
+app.set("usersCollectionObj", usersCollectionObj);
 //if path starts with user-api
 app.use('/user-api',userRoute)
 //if path starts with product-api

@@ -1,7 +1,6 @@
 import exp from 'express';
 export const userRoute = exp.Router();
-
-let userList = [
+/*let userList = [
     {
         id : 100,
         name : "sai",
@@ -12,51 +11,77 @@ let userList = [
         name : "keerthi",
         age : 19
     }
-]
+]*/
 
-userRoute.get('/users',(req,res)=>{
+userRoute.get('/users',async(req,res)=>{
+    const usersCollectionObj = req.app.get("usersCollectionObj");
+    let usersData = await usersCollectionObj
+        .find()
+        .toArray();
     res.json({message : "all users",
-        payload : userList
+        payload : usersData
     })
 })
 
-userRoute.get('/users/:userId',(req,res)=>{
-    let idOfurl = Number(req.params.userId)
-    let user = userList.find(userObj => userObj.id === idOfurl)
-    if (user === undefined) {
-        res.send({message:"user not found"})
-    }
-    else {
-        res.send({message : "user", payload : user})
-    }
+userRoute.get('/users/:name',async(req,res)=>{
+
+    let username = req.params.name;
+    const usersCollectionObj = req.app.get("usersCollectionObj");
+    //let user = userList.find(userObj => userObj.id === idOfurl)
+    let userObj = await usersCollectionObj.findOne({
+        name: username
+    });
+    res.json({
+        message : "user",
+        payload : userObj
+    })
+    
 })
 
-userRoute.post('/user',(req,res)=>{
+userRoute.post('/user', async(req,res)=>{
     let newUser = req.body;
-    userList.push(newUser)
-    res.json({message : "new user created"})
-})
-
-userRoute.put('/user/:userId',(req,res)=>{
-    let modifiedUser = req.body;
-    let userIndex = userList.findIndex((userObj)=>userObj.id===modifiedUser.id);
-    if (userIndex === -1) {
-        res.send({message : "user not found to update"})
+    const usersCollectionObj = req.app.get("usersCollectionObj");
+    if (newUser.name && newUser.age && newUser.salary) {
+       await usersCollectionObj.insertOne(newUser);
+       res.status(201).json({
+          message: "New user created"
+      });
     }
     else {
-        userList.splice(userIndex,1,modifiedUser);
-        res.send({message : "user updated"})
+       res.status(400).json({
+           message: "Invalid user object"
+       });
     }
+    //userList.push(newUser)
+    //res.json({message : "new user created"});
 })
 
-userRoute.delete('/user/:userId',(req,res)=>{
-    let del = Number(req.params.userId)
-    let userIndex = userList.findIndex((userObj)=>userObj.id === del)
+userRoute.put('/user/:name',async(req,res)=>{
+    let username = req.params.name;
+    let modifiedUser = req.body;
+    /*let userIndex = userList.findIndex((userObj)=>userObj.id===modifiedUser.id);*/
+    const usersCollectionObj = req.app.get("usersCollectionObj");
+    await usersCollectionObj.updateOne(
+        { name: username },
+        { $set: modifiedUser }
+    );
+    res.json({message: "User modified"});
+})
+
+userRoute.delete('/user/:name',async(req,res)=>{
+    let username = req.params.name;
+    /*let userIndex = userList.findIndex((userObj)=>userObj.id === del)
     if (userIndex === -1) {
         res.send({message : "user not found to delete"})
     }
     else {
         userList.splice(userIndex,1);
         res.json({message : "user deleted"})
+    }*/
+    const usersCollectionObj = req.app.get("usersCollectionObj");
+    const result = await usersCollectionObj.deleteOne({ name: username });
+    if (result.deletedCount === 1) {
+        return res.json({ message: "User deleted" });
     }
+    return res.status(404).json({message : "user not found"})
 })

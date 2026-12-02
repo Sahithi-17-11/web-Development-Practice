@@ -2,32 +2,31 @@
 GET http://localhost:8080/user-api/users
 
 ###
-GET http://localhost:8080/user-api/users/200
+GET http://localhost:8080/user-api/users/sam
 
 ###
 POST http://localhost:8080/user-api/user
 Content-Type: application/json
 
 {
-    "id" : 300,
     "name" : "sam",
-    "age" : 29
+    "age" : 29,
+    "salary" : 6000
 }
 
 ###
 
-PUT http://localhost:8080/user-api/user/100
+PUT http://localhost:8080/user-api/user/Vikas
 Content-Type: application/json
 
 {
-    "id" : 100,
-    "name" : "sai nandu",
-    "age" : 24
+    "age" : 30,
+    "salary" : 7000
 }
 
 ###
 
-DELETE http://localhost:8080/user-api/user/100
+DELETE http://localhost:8080/user-api/user/sam
 
 ###
  
