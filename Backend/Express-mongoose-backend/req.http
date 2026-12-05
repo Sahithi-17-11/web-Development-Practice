@@ -1,0 +1,24 @@
+POST http://localhost:8080/user-api/user
+Content-Type: application/json
+
+{
+    "username" : "ravi",
+    "email" : "ravi@gmail.com",
+    "dateOfBirth" : "2025-12-10"
+}
+
+###
+GET http://localhost:8080/user-api/users
+
+###
+GET http://localhost:8080/user-api/users/6b0f6c5ef2dcefdf6e992a9e
+
+###
+PUT http://localhost:8080/user-api/user
+Content-Type: application/json
+
+{   "_id": "6b0f6c5ef2dcefdf6e992a9e",
+    "username": "ravi Kumar",
+    "email": "ravi@mail.com",
+    "dateOfBirth": "2025-12-10"
+}
